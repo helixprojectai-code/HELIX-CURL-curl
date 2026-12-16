@@ -4,6 +4,7 @@ gpt4o_mini_prerun_20.py — Pre-run 20 prompt test
 Validates keys, timeouts, connectivity before full 500 run
 """
 
+import os
 import json
 import time
 import urllib.request
@@ -12,7 +13,11 @@ from datetime import datetime
 
 # Goose Gate Configuration
 GOOSE_GATE_URL = "https://goose-gate-east.happyriver-ef59250b.eastus.azurecontainerapps.io/api/v1/chat"
-API_KEY = "TnXYS82EgRDabPbWHRpgwuCuReMvkG9OFN9fP4fKCFk="
+API_KEY = os.environ.get("GOOSE_GATE_API_KEY", "")  # never hardcode: see SECURITY.md
+
+if not API_KEY:
+    raise SystemExit("GOOSE_GATE_API_KEY is not set. Export the gate key first: "
+                     "export GOOSE_GATE_API_KEY=... (never commit it)")
 MODEL = "gpt-4o-mini"
 
 def load_prompts():
